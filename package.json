@@ -1,0 +1,12 @@
+{
+  "name": "cyber-edc",
+  "private": true,
+  "version": "0.6.3",
+  "homepage": "https://cyber-edc.xiaosang.cc/",
+  "repository": "https://github.com/holynova/cyber-edc",
+  "scripts": {
+    "dev": "python3 -m http.server 48632 --bind 127.0.0.1 --directory site",
+    "stage": "bash scripts/stage-site.sh",
+    "deploy": "pnpm stage && pnpm dlx wrangler@4.128.0 deploy"
+  }
+}

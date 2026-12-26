@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application' version '8.7.2'
+}
+
+android {
+    namespace 'cc.xiaosang.edc'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'cc.xiaosang.edc'
+        minSdk 26
+        targetSdk 36
+        versionCode 11
+        versionName '0.6.3'
+    }
+    buildTypes {
+        release {
+            // The production signing identity must coexist with earlier development builds.
+            applicationIdSuffix ".app"
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

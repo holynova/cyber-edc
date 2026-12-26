@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赛博 EDC · 装进口袋的机械玩具 | Cyber EDC</title>
+<meta name="description" content="转动分档旋钮，轻推磁吸滑块。在网页试玩 5 款，下载 Android 版体验 17 款带振动和机械音效的口袋玩具。">
+<link rel="canonical" href="https://cyber-edc.xiaosang.cc/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="赛博 EDC · 17 款随身机械玩具">
+<meta property="og:description" content="转一格，听一声。先在网页上试试，再用 Android 手机感受每一次卡点。">
+<meta property="og:url" content="https://cyber-edc.xiaosang.cc/">
+<meta name="theme-color" content="#f5f4ef">
+<link rel="preload" href="/media/dial_base.webp" as="image">
+<link rel="preload" href="/media/dial_grip.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4" data-domains="cyber-edc.xiaosang.cc"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v3h5m-7 4h3m4-1v1m0-7v.5"/></symbol>
+</svg>
+<header class="wrap"><a class="brand" href="/"><img src="favicon.svg" alt="" width="36" height="36">Cyber EDC</a>
+<nav><a href="#demo" data-en="App demo">操作演示</a><a href="https://github.com/holynova/cyber-edc">GitHub <svg><use href="#external"/></svg></a><button id="lang">EN</button></nav></header>
+<main>
+<div class="wrap studio">
+<section class="hero">
+<div class="intro">
+<div class="kicker"><i></i><span data-en="HAPTIC TOYS FOR ANDROID">ANDROID 触感玩具箱</span></div>
+<h1><span data-en="Cyber EDC">赛博 EDC</span><b>.</b></h1>
+<h2 data-en="A pocketful of clicks.">把机械手感装进口袋</h2>
+<p data-en="Turn a dial, flick a spinner or snap a slider into place. Feel all 17 toys on Android, with sound and vibration in sync.">拨动旋钮，轻推磁吸滑块，甩一下指尖陀螺。<br>17 款随身玩具，每一次卡点都有振动和音效。</p>
+<div class="actions">
+<a class="cta" data-umami-event="download-apk" href="/downloads/CyberEDC-0.6.3.apk" download><svg><use href="#download"/></svg><span data-en="Download APK">下载 Android 版</span></a>
+<button class="scan" hidden><svg><use href="#qr"/></svg></button></div>
+<small>v0.6.3 <em>·</em> Android 8.0+ <em>·</em> 6.3 MB</small>
+</div>
+<div class="stage">
+<div class="object"><canvas id="toy" width="1260" height="1260" tabindex="0" aria-describedby="hint"></canvas></div>
+<div class="caption"><button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><span id="hint" aria-live="polite">拖动旋钮，听听卡点声</span></div>
+</div>
+</section>
+<div class="rail"><div class="railtitle"><strong data-en="Try a toy">在线试玩</strong><span data-en="5 OF 17">5 / 17</span></div><div id="picker" role="group"></div></div>
+</div>
+<section id="demo">
+<div class="wrap detail">
+<video controls playsinline muted loop preload="none" poster="media/poster.jpg" width="540" height="1200" src="media/demo.mp4" aria-label="Cyber EDC · Android"></video>
+<div class="copy">
+<div class="kicker"><i></i>ANDROID &nbsp;/&nbsp; <span data-en="APP DEMO">操作演示</span></div>
+<h2 data-en="Feel each notch.">一格一格，指尖有数。</h2>
+<p data-en="Try the motion and sound here. Install the app to feel the motor respond to each gesture. Haptics vary by phone.">网页可以试动作、听声音。装到手机上，才能感受马达跟着手势起落。不同机型的振感会有差异。</p>
+<dl>
+<dt data-en="17 toys, different moves">17 款玩具，各有玩法</dt><dd data-en="Spin a flywheel, press a spring or dial a rotary phone and let it wind back.">甩动飞轮让它滑行，按住双簧蓄力，或拨一圈老式电话转盘，松手等它回到原位。</dd>
+<dt data-en="Tune each pulse from 30 to 60 ms">30–60 ms，逐毫秒调节</dt><dd data-en="Start at 40 ms. Change the detents, spring return or pulse width. Each toy remembers its own settings.">从默认的 40 ms 开始，试试不同的脉宽、档位和回弹次数。每件玩具单独记忆。</dd>
+<dt data-en="One hand or two, always offline">单手或双手，离线也能玩</dt><dd data-en="Move the toy closer to your thumb or hide the controls. The app only requests vibration permission.">切换单手模式，让玩具靠近拇指。打开专注模式，收起界面。应用只申请振动权限。</dd>
+</dl>
+</div>
+</div>
+</section>
+<section class="wrap install">
+<h2 data-en="Install on Android">安装与下载</h2>
+<details><summary data-en="How do I install the APK?">怎样安装 APK？</summary><p data-en="Download the APK on Android 8.0 or later. Open it, then follow Android’s prompts for this source. This release can coexist with the earlier test app. Their settings are separate.">在 Android 8.0 及以上版本下载 APK，打开文件，按系统提示允许本次安装。正式版可与原测试版并存，两者设置相互独立。</p>
+<a href="/downloads/CyberEDC-0.6.3.apk" download data-en="Download APK">直接下载 APK</a> · <a href="https://github.com/holynova/cyber-edc/releases/tag/v0.6.3" data-en="GitHub mirror">GitHub 备用下载</a></details>
+<details><summary data-en="Verify your download">如何校验安装包？</summary><p data-en="Compare the SHA-256 of CyberEDC-0.6.3.apk with the value below.">计算 CyberEDC-0.6.3.apk 的 SHA-256，与下面的值核对。</p><code>28fb47a68860ca9828e2321768be11218fc3c9386d9839b6e09ef1b0786b3006</code></details>
+</section>
+</main>
+<footer class="wrap"><a href="https://xiaosang.cc/">© holynova</a><button id="share" hidden data-en="Share">分享作品</button><a href="https://github.com/holynova/cyber-edc">GitHub <svg><use href="#external"/></svg></a></footer>
+</body></html>
