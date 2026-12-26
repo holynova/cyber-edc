@@ -6,6 +6,11 @@ Slide a magnetic tab until it clicks into place, flick a spinner, or press a spr
 
 <img src="assets/screenshot.png" width="270" alt="The Android magnetic slider at its third stop">
 
+
+Scan to open the demo and download the APK
+
+<img src="assets/qr.png" alt="Cyber EDC QR" width="150">
+
 ## Installation
 
 Download CyberEDC-0.6.3.apk on Android 8.0 or newer. Compare its SHA-256 with the checksum on the release page. Open the file and follow the installation prompts. The production package cc.xiaosang.edc.app can coexist with the earlier test app cc.xiaosang.edc. Each keeps separate settings. The app works offline and only requests vibration permission. Its controls are in Chinese.

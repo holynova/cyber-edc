@@ -1,6 +1,7 @@
 {
   "name": "cyber-edc",
   "private": true,
+  "license": "UNLICENSED",
   "version": "0.6.3",
   "homepage": "https://cyber-edc.xiaosang.cc/",
   "repository": "https://github.com/holynova/cyber-edc",

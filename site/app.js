@@ -1,7 +1,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const toys = [
-  ['分档旋钮','Dial','拖动旋钮，听听卡点声','Drag the dial to feel the steps','dial_base dial_grip dial_index',350],
+  ['分档旋钮','Dial','沿圆周拖动旋钮','Drag to turn the dial','dial_base dial_grip dial_index',350],
   ['磁吸推牌','Slider','上下拖动，试试五个档位','Slide up or down between stops','slide_body slide_tab',420],
   ['机械按键','Button','按下，再松手','Press and release','key_body key_cap',338],
   ['指尖陀螺','Spinner','甩一下，让它自由旋转','Flick to spin','spinner spinner_hub',340],
@@ -159,3 +159,39 @@ canvas.onkeydown=e=>{
 };
 canvas.onkeyup=canvas.onblur=()=>{if(selected===2)set(0)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();paint();$('video').pause()}});
+
+const modal=$('#share-card'), url=$('link[rel=canonical]').href;
+const statusText=msg=>{$('output').textContent=msg};
+function openShare(sharing){
+  modal.classList.toggle('sharing',sharing);
+  $('#share-title').textContent=sharing?(english?'Share Cyber EDC':'分享赛博 EDC'):(english?'Open on your phone':'手机扫码下载');
+  statusText('');
+  modal.showModal();
+}
+$('.scan').onclick=()=>openShare(false);
+$('#share').onclick=()=>openShare(true);
+modal.onclick=e=>{
+  const r=modal.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+};
+$('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(url);statusText(english?'Copied':'链接已复制')}
+  catch{statusText(url)}
+};
+$('#save').onclick=()=>statusText(english?'Download requested':'已请求保存图片');
+for(const img of modal.querySelectorAll('img'))img.onerror=()=>statusText(english?'Image unavailable. Copy the link instead.':'图片加载失败，可复制链接');
+if(navigator.share){
+  $('#native').hidden=false;
+  $('#native').onclick=async()=>{
+    const data={title:'Cyber EDC',url};
+    try{
+      const res=await fetch('share-card.png');
+      if(res.ok){
+        const files=[new File([await res.blob()],'Cyber-EDC.png',{type:'image/png'})];
+        if(navigator.canShare?.({files})) data.files=files;
+      }
+      await navigator.share(data);
+      statusText(english?'Shared':'已分享');
+    }catch(e){statusText(e.name==='AbortError'?(english?'Cancelled':'已取消'):(english?'Copy the link or save the PNG':'请复制链接或保存分享图'))}
+  };
+}

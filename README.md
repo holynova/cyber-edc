@@ -12,6 +12,11 @@
 
 [局域网测试包服务](scripts/lan/README.md) · [机械原理](docs/mechanisms.md) · [旋钮实验](docs/smart-dial.md)
 
+
+手机扫码试玩或下载 APK
+
+<img src="assets/qr.png" alt="Cyber EDC QR" width="150">
+
 ## 打开就玩
 
 默认使用双手模式，首次启动显示磁吸推牌。左上角切换双手和单手，应用会记住握持模式和上次使用的玩具。双手时玩具居中，单手时玩具靠下，切换栏移到玩具上方。右上角四角图标可隐藏或恢复控制栏。
